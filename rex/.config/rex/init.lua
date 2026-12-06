@@ -90,7 +90,19 @@ rex.action{
     rex.client.queue(placed <= 1 and "session.close" or "pane.close")
   end,
 }
-rex.bind("ctrl+b>x", "close_pane_cascade")
+-- Like tmux confirm-before: prefix+x, then y closes, n or Escape cancels.
+rex.action{
+  name = "confirm_close_yes",
+  title = "Confirm Close Pane",
+  run = function(ctx)
+    rex.client.queue("client.mode.exit")
+    rex.invoke("close_pane_cascade")
+  end,
+}
+rex.mode("confirm_close", { exclusive = true })
+rex.bind("ctrl+b>x", "client.mode.enter", { name = "confirm_close" })
+rex.bind("confirm_close/y", "confirm_close_yes")
+rex.bind("confirm_close/n", "client.mode.exit")
 
 -- vim-tmux-navigator: ctrl+hjkl goes to (n)vim/fzf when it runs in the pane,
 -- otherwise it moves pane focus. nvimk does the reverse at its window edge.
