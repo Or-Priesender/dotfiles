@@ -273,4 +273,4 @@ rex.action{
 rex.bind("ctrl+b>a", "claude_plugin_pane")
 
 -- rex-reply: answer the Claude Code reply in a side pane
-require("rex-reply").setup{ bin = HOME .. "/dev/rex-reply/bin/rex-reply", key = "cmd+shift+r" }
+require("rex-reply").setup{ bin = HOME .. "/go/bin/rex-reply", key = "cmd+shift+r" }
