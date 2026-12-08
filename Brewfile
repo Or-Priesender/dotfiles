@@ -11,7 +11,6 @@ tap "homebrew/cask-fonts"
 tap "launchdarkly/tap"
 tap "metalbear-co/mirrord"
 tap "moshebe/pkg", trusted: true
-tap "nikitabobko/tap"
 tap "nklmilojevic/sofka"
 tap "reviewdog/tap"
 tap "robusta-dev/krr"
@@ -132,27 +131,58 @@ brew "moshebe/pkg/gcpql", trusted: true
 brew "moshebe/pkg/gtrace"
 # Kubernetes TUI, reimagined in Rust
 brew "nklmilojevic/sofka/sofka", trusted: true
+# Password manager that keeps all passwords secure behind one password
+cask "1password"
 # Command-line interface for 1Password
 cask "1password-cli"
-cask "aerospace"
 cask "char"
+# Anthropic's official Claude AI desktop app
+cask "claude"
+# App to build and share containerised applications and microservices
+cask "docker-desktop"
 cask "font-hack-nerd-font"
 cask "font-jetbrains-mono"
 cask "font-jetbrains-mono-nerd-font"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
 # Cross-platform Git credential storage for multiple hosting providers
 cask "git-credential-manager"
+# Web browser
+cask "google-chrome"
+# Utility to hide menu bar items
+cask "hiddenbar"
 # Clipboard manager
 cask "maccy"
 # File system integration
 cask "macfuse"
+# Meet, chat, call, and collaborate in just one place
+cask "microsoft-teams"
 # App to write, plan, collaborate, and get organised
 cask "notion"
+# Get up and running with large language models locally
+cask "ollama-app"
 # IDE for orchestrating AI coding agents across terminals and worktrees
 cask "stablyai/orca/orca", trusted: true
+# Collaboration platform for API development
+cask "postman"
+# Control your tools with a few keystrokes
+cask "raycast"
+# Terminal multiplexer with persistent sessions
+cask "rex-app"
+# Team communication and collaboration software
+cask "slack"
+# Music streaming service
+cask "spotify"
+# Native GUI tool for relational databases
+cask "tableplus"
 # Local-first meeting transcription and summarization for macOS
 cask "moshebe/pkg/transcribeer", trusted: true
 # Open-source code editor
 cask "visual-studio-code"
+# Native desktop client for WhatsApp
+cask "whatsapp"
+# Video communication and virtual meeting platform
+cask "zoom"
 vscode "catppuccin.catppuccin-vsc"
 vscode "figma.figma-vscode-extension"
 vscode "golang.go"

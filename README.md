@@ -19,6 +19,10 @@ The real files live in this repo, and `$HOME` has only symlinks, so edits go str
 
 `Brewfile` lists all Homebrew packages. It is not a Stow package.
 
+`raycast/raycast.rayconfig` is a Raycast settings export, encrypted with the export password. It is not a Stow package.
+To restore it, open it in Raycast (Settings, Advanced, Import) and enter the password.
+To update it, export from Raycast and replace the file.
+
 ## Install on a new Mac
 
 ```bash
