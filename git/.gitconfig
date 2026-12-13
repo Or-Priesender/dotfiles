@@ -1,11 +1,10 @@
 # This is Git's per-user configuration file.
 [user]
 	name = Or-Priesender
-	email = or.priesender@torq.io
 [core]
     excludesfile = get
     autocrlf = input
-    attributesfile = /Users/orp/.gitattributes
+    attributesfile = ~/.gitattributes
 	pager = diff-so-fancy | less --tabs=4 -RF
 [alias]
 	co = checkout
@@ -38,3 +37,6 @@
 	insteadOf = git://
 [credential "https://github.com"]
 	username = Or-Priesender
+# Machine-specific settings (user.email, ...). Not in this repo.
+[include]
+	path = ~/.gitconfig.local

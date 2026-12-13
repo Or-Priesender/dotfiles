@@ -117,18 +117,20 @@ source ~/.aliases
 [ -f ~/.secrets ] && source ~/.secrets
 
 # The next line updates PATH for the Google Cloud SDK.
-if [ -f '/Users/orp/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/orp/google-cloud-sdk/path.zsh.inc'; fi
+if [ -f "$HOME/google-cloud-sdk/path.zsh.inc" ]; then . "$HOME/google-cloud-sdk/path.zsh.inc"; fi
 
 # The next line enables shell command completion for gcloud.
-if [ -f '/Users/orp/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/orp/google-cloud-sdk/completion.zsh.inc'; fi
+if [ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/google-cloud-sdk/completion.zsh.inc"; fi
 export PATH="/opt/homebrew/opt/postgresql@15/bin:$PATH"
-export XDG_CONFIG_HOME="/Users/orp/.config"
+export XDG_CONFIG_HOME="$HOME/.config"
 export GOPROXY=https://proxy.golang.org,direct
 export PATH="$PATH:$HOME/go/bin:$HOME/.scripts"
 export NVM_DIR="$HOME/.nvm"
 # nvm.sh costs ~1.7s per shell: put the default node on PATH now, load nvm on first `nvm` call.
-_nvm_default=($NVM_DIR/versions/node/v${$(<$NVM_DIR/alias/default)}*(N/nOn))
-[ -n "$_nvm_default" ] && export PATH="$_nvm_default[1]/bin:$PATH"
+if [ -f "$NVM_DIR/alias/default" ]; then
+  _nvm_default=($NVM_DIR/versions/node/v${$(<$NVM_DIR/alias/default)}*(N/nOn))
+  [ -n "$_nvm_default" ] && export PATH="$_nvm_default[1]/bin:$PATH"
+fi
 unset _nvm_default
 nvm() {
   unfunction nvm
@@ -152,7 +154,7 @@ export PATH="$PATH:$HOME/.rvm/bin"
 [ -f ~/.torq.zsh ] && source ~/.torq.zsh
 
 # pnpm
-export PNPM_HOME="/Users/orp/Library/pnpm"
+export PNPM_HOME="$HOME/Library/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;

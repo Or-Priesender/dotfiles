@@ -20,6 +20,10 @@ git -C "$DOTFILES_DIR" submodule update --init --recursive
 
 # Some casks or App Store apps can fail; do not stop the rest of the setup.
 brew bundle install --file="$DOTFILES_DIR/Brewfile" || echo "WARNING: some Brewfile entries failed, check the output above."
+# Work Mac only: DOTFILES_WORK=1 also installs Brewfile.work.
+if [ "${DOTFILES_WORK:-0}" = "1" ]; then
+    brew bundle install --file="$DOTFILES_DIR/Brewfile.work" || echo "WARNING: some Brewfile.work entries failed, check the output above."
+fi
 
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
     RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
@@ -58,7 +62,8 @@ fi
 echo
 echo "Done. Next steps:"
 echo "  1. Fill in ~/.secrets"
-echo "  2. Copy the Torq files from the old Mac: ~/.torq.zsh ~/.gcloud-aliases ~/.scripts/"
+echo "  2. Set your git email in ~/.gitconfig.local: git config --file ~/.gitconfig.local user.email <email>"
+echo "     Work Mac: also copy ~/.torq.zsh ~/.gcloud-aliases ~/.scripts/ from the old Mac"
 echo "  3. Run 'exec zsh'"
 echo "  4. In Claude Code: /plugin marketplace add Or-Priesender/tmux-agent-status"
 echo "     then /plugin install tmux-agent-status@tmux-agent-status"
