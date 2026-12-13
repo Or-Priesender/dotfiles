@@ -67,8 +67,6 @@ cask "git-credential-manager"
 cask "google-chrome"
 # Utility to hide menu bar items
 cask "hiddenbar"
-# Clipboard manager
-cask "maccy"
 # Control your tools with a few keystrokes
 cask "raycast"
 # Terminal multiplexer with persistent sessions
