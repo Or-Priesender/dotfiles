@@ -1,5 +1,8 @@
 -- Rex config, ported from ~/.config/tmux/tmux.conf.
 -- tmux windows map to Rex sessions. Reload with: rex config reload
+--
+-- REQUIRES "Remote control" to be turned on in Rex's settings. Without it the rex.session / rex.block /
+-- rex.client calls below (session switching, pane focus, pickers, rex-reply) do nothing.
 
 local TERMINAL = "com.superlogical.terminal"
 local SHELL = "com.superlogical.terminal.shell"

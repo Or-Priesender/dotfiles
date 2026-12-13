@@ -14,7 +14,7 @@ The real files live in this repo, and `$HOME` has only symlinks, so edits go str
 | `nvim` | `~/.config/nvimk` ([kickstart.nvim fork](https://github.com/Or-Priesender/kickstart.nvim), git submodule, used via `NVIM_APPNAME=nvimk`) |
 | `sketchybar` | `~/.config/sketchybar` |
 | `k9s` | `~/.config/k9s` |
-| `rex` | `~/.config/rex` ([Rex](https://www.superlogical.com/rex) config, ported from the tmux config) |
+| `rex` | `~/.config/rex` ([Rex](https://www.superlogical.com/rex) config, ported from the tmux config). Turn on **Remote control** in Rex's settings, or most key bindings, the pickers and rex-reply will not work. |
 | `claude` | `~/.claude/statusline.sh`, `~/.claude/themes` (Claude Code status line and gruvbox theme). `settings.json` is not here, because it has Torq data. |
 
 `Brewfile` lists the core Homebrew packages for every Mac. `Brewfile.work` lists the work-only packages
